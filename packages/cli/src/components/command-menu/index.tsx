@@ -2,6 +2,7 @@ import type { RefObject } from "react";
 import { TextAttributes, type ScrollBoxRenderable } from "@opentui/core";
 import { getFilteredComands } from "./filter-commands";
 import { COMMANDS } from "./commands";
+import { useTheme } from "../../providers/theme";
 
 const MAX_VISIBLE_ITEMS = 8;
 const COMMAND_COL_WIDTH = Math.max(
@@ -32,6 +33,7 @@ export const CommandMenu = (props: Props) => {
     filtered.length,
     MAX_VISIBLE_ITEMS
   );
+  const {colors} = useTheme()
 
   if (filtered.length === 0) {
     return (
@@ -57,7 +59,7 @@ export const CommandMenu = (props: Props) => {
                 paddingX={1}
                 height={1}
                 overflow="hidden"
-                backgroundColor={isSelected ? "#89b4fa" : undefined}
+                backgroundColor={isSelected ? colors.selection : undefined}
                 onMouseMove={() => onSelect(idx)}
                 onMouseDown={() => onExecute(idx)}
               >
