@@ -65,7 +65,7 @@ export const InputBar = ({
         textarea.insertText(`${command.value} `);
       }
     },
-    [renderer],
+    [renderer, toast, dialog],
   );
 
   const handleSubmit = useCallback(() => {
