@@ -1,37 +1,35 @@
 import { createCliRenderer } from "@opentui/core";
 import { createRoot } from "@opentui/react";
-import { Header } from "./components/header";
-import { InputBar } from "./components/input-bar";
+import { createMemoryRouter, RouterProvider } from "react-router"
 import { Provider } from "./providers/provider";
-import { useTheme } from "./providers/theme";
+import { Home } from "./screens/home";
+import { NewSession } from "./screens/new-session";
+import { Session } from "./screens/session";
 
-const ThemeRoot = () => {
-  const { colors } = useTheme()
-
-  return (
-    <box
-      alignItems="center"
-      justifyContent="center"
-      flexGrow={1}
-      gap={2}
-      backgroundColor={colors.background}
-    >
-      <Header />
-
-      <box width="100%" maxWidth={78} paddingX={2}>
-        <InputBar
-          onSubmit={() => {}}
-        />
-      </box>
-    </box>
-  )
-}
+const router = createMemoryRouter([
+  {
+    path: '/',
+    element: <Provider />,
+    children: [
+      {
+        index: true,
+        element: <Home />
+      },
+      {
+        path: "/sessions/new",
+        element: <NewSession />
+      },
+      {
+        path: "/sessions/:id",
+        element: <Session />
+      },
+    ]
+  }
+])
 
 function App() {
   return (
-    <Provider>
-      <ThemeRoot />
-    </Provider>
+    <RouterProvider router={router} />
   );
 }
 
