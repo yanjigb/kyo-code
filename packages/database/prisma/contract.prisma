@@ -1,0 +1,53 @@
+// use prisma-8
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+enum Mode {
+  BUILD
+  PLAN
+}
+
+enum Role {
+  BUILD
+  PLAN
+}
+
+enum MessageStatus {
+  COMPLETE
+  INTERRUPTED
+}
+
+
+model Session {
+  id String @id @onCreate(cuid(2))
+  userId String
+  title String
+  cwd String?
+
+  createdAt DateTime @default(now())
+  updatedAt temporal.UpdatedAt
+
+  message_list Message[]
+
+  @@index([userId])
+}
+
+model Message {
+  id String @id @onCreate(cuid(2))
+  sessionId String
+  role Role
+  status MessageStatus
+  model String
+  content String
+  parts Json?
+  mode Mode
+  duration Int?
+
+  createdAt DateTime @default(now())
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+}
