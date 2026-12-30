@@ -1,0 +1,19 @@
+{
+  "name": "@kyo-code/server",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "bun run --hot src/index.ts"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "^0.9.3",
+    "@kyo-code/database": "workspace:*",
+    "@kyo-code/shared": "workspace:*",
+    "dotenv": "^18.0.10",
+    "hono": "^5.0.6",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "@kyo-code/database",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./enums": "./src/enums.ts"
+  },
+  "scripts": {
+    "db:generate": "bun run contract:emit",
+    "contract:emit": "prisma contract emit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "prisma": "^8.0.1"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@prisma/orm-family-sql": "8.0.1",
+    "@prisma/orm-framework": "8.0.1",
+    "@prisma/orm-postgres": "8.0.1",
+    "@prisma/orm-target-postgres": "8.0.1",
+    "@prisma/orm-toolchain": "8.0.1",
+    "@types/pg": "^8.20.0",
+    "dotenv": "^18.0.10",
+    "pg": "^8.22.0",
+    "temporal-polyfill": "^1.0.8"
+  }
+}
