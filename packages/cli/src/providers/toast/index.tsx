@@ -6,6 +6,7 @@ import {
   useState,
   useCallback,
   useEffect,
+  useMemo,
 } from "react";
 
 import type { PropsWithChildren } from "react";
@@ -72,7 +73,10 @@ export const ToastProvider = ({ children }: PropsWithChildren) => {
     };
   }, [clearCurrentTimeout]);
 
-  const value: ToastContextValue = { show };
+  const value: ToastContextValue = useMemo(
+    () => ({ show }),
+    [show]
+  );
 
   return (
     <ToastContext.Provider value={value}>
