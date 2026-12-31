@@ -34,6 +34,14 @@ export class SessionController {
   createHandler = async (c: Context) => {
     const body = (await c.req.json()) as z.infer<typeof CreateSession>;
     const session = await this.create.execute(body);
+
+    if (!session) {
+      return c.json({
+          error: "Session not found"
+        }, 404
+      )
+    }
+    
     return c.json(session, 201);
   };
 }
